@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Experiment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu-btn" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+
+<div class="sidebar" id="sidebar">
+<a href="index.html">Pagina Principală</a>
+<a href="experiment.html">Experiment 1</a>
+<a href="experiment1.html">Experiment 2</a>
+<a href="teorie.html">Teorie</a>
+<a href="kahoot.html">Kahoot</a>
+<a href="bibliografie.html">Bibliografie</a>
+</div>
+
+<h1>Experiment - Analiza Sunetului</h1>
+
+<div class="card">
+
+<input type="file" id="audioFile" accept="audio/*"><br>
+<button onclick="startAudio()">▶ Pornește</button>
+<button onclick="stopAudio()">⏹ Oprește</button>
+
+<div id="bars"></div>
+<canvas id="freqCanvas" width="120" height="300"></canvas>
+<canvas id="oscilloscope" width="700" height="200"></canvas>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+let audio=document.getElementById("audio");
+let audioCtx, analyser, source, dataArray, bufferLength;
+let animationId;
+
+let maxFreq=0;
+let cumulativeSum=0;
+let count=0;
+
+document.getElementById("audioFile").addEventListener("change",function(e){
+const file=e.target.files[0];
+if(file){
+audio.src=URL.createObjectURL(file);
+maxFreq=0;
+cumulativeSum=0;
+count=0;
+}
+});
+
+const barsContainer=document.getElementById("bars");
+for(let i=0;i<64;i++){
+let bar=document.createElement("div");
+bar.classList.add("bar");
+barsContainer.appendChild(bar);
+}
+
+async function startAudio(){
+if(!audio.src){ alert("Selectează o melodie!"); return; }
+
+if(!audioCtx){
+audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+analyser=audioCtx.createAnalyser();
+analyser.fftSize=256;
+bufferLength=analyser.frequencyBinCount;
+dataArray=new Uint8Array(bufferLength);
+source=audioCtx.createMediaElementSource(audio);
+source.connect(analyser);
+analyser.connect(audioCtx.destination);
+}
+
+audio.play();
+animate();
+}
+
+function stopAudio(){
+audio.pause();
+audio.currentTime=0;
+cancelAnimationFrame(animationId);
+}
+
+const freqCanvas=document.getElementById("freqCanvas");
+const freqCtx=freqCanvas.getContext("2d");
+
+const oscCanvas=document.getElementById("oscilloscope");
+const oscCtx=oscCanvas.getContext("2d");
+
+function animate(){
+animationId=requestAnimationFrame(animate);
+analyser.getByteFrequencyData(dataArray);
+
+let bars=document.getElementsByClassName("bar");
+for(let i=0;i<bars.length;i++){
+bars[i].style.height=dataArray[i]+"px";
+}
+
+let sum=0;
+for(let i=0;i<dataArray.length;i++) sum+=dataArray[i];
+let avg=Math.round(sum/dataArray.length);
+
+cumulativeSum+=avg;
+count++;
+let cumulativeAvg=Math.round(cumulativeSum/count);
+if(avg>maxFreq) maxFreq=avg;
+
+freqCtx.clearRect(0,0,freqCanvas.width,freqCanvas.height);
+let height=(avg/255)*freqCanvas.height;
+freqCtx.fillStyle="#00ffff";
+freqCtx.fillRect(20,freqCanvas.height-height,80,height);
+
+freqCtx.fillStyle="white";
+freqCtx.font="14px Segoe UI";
+freqCtx.textAlign="center";
+freqCtx.fillText("Frecvență (Hz): "+avg,freqCanvas.width/2,20);
+freqCtx.fillText("Max: "+maxFreq+" | Avg: "+cumulativeAvg,freqCanvas.width/2,40);
+
+let timeData=new Uint8Array(analyser.fftSize);
+analyser.getByteTimeDomainData(timeData);
+
+oscCtx.fillStyle="#111";
+oscCtx.fillRect(0,0,oscCanvas.width,oscCanvas.height);
+
+oscCtx.strokeStyle="#00ffff";
+oscCtx.beginPath();
+
+let sliceWidth=oscCanvas.width/timeData.length;
+let x=0;
+for(let i=0;i<timeData.length;i++){
+let v=timeData[i]/128.0;
+let y=v*oscCanvas.height/2;
+if(i===0) oscCtx.moveTo(x,y);
+else oscCtx.lineTo(x,y);
+x+=sliceWidth;
+}
+oscCtx.stroke();
+}
+</script>
+
+<script src="menu.js"></script>
+</body>
+</html>

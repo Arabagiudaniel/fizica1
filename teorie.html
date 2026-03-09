@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunet și Percepția Sunetului</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom,#111,#1a1a1a,#000);
+    color:#eee;
+    overflow-x:hidden;
+}
+
+/* ===== MENU BUTTON RIGHT ===== */
+.menu-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:35px;
+    height:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    cursor:pointer;
+    z-index:1002;
+}
+
+.menu-btn span{
+    height:4px;
+    background:white;
+    border-radius:2px;
+    transition:0.4s;
+}
+
+.menu-btn.active span:nth-child(1){
+    transform:rotate(45deg) translate(6px,6px);
+}
+.menu-btn.active span:nth-child(2){
+    opacity:0;
+}
+.menu-btn.active span:nth-child(3){
+    transform:rotate(-45deg) translate(7px,-7px);
+}
+
+/* ===== SIDEBAR RIGHT ===== */
+.sidebar{
+    position:fixed;
+    top:0;
+    right:-260px;
+    width:260px;
+    height:100%;
+    background:#111;
+    padding-top:100px;
+    display:flex;
+    flex-direction:column;
+    transition:0.4s;
+    z-index:1001;
+    box-shadow:-5px 0 15px rgba(0,0,0,0.5);
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    padding:18px 30px;
+    font-size:1.1em;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#222;
+    padding-left:40px;
+}
+
+.sidebar.active{
+    right:0;
+}
+
+/* Overlay */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    top:0;
+    left:0;
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+    z-index:1000;
+}
+
+.overlay.active{
+    opacity:1;
+    pointer-events:all;
+}
+
+/* CONTENT */
+h1{
+    text-align:center;
+    font-size:3em;
+    margin-top:80px;
+    letter-spacing:2px;
+}
+
+.container{
+    width:70%;
+    margin:auto;
+}
+
+section{
+    margin:80px 0;
+    padding:40px;
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    backdrop-filter:blur(5px);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:2em;
+}
+
+h3{
+    margin-top:25px;
+    color:#ccc;
+}
+
+p{
+    line-height:1.8;
+    font-size:1.1em;
+}
+
+.note{
+    background:#ffd54f;
+    color:#000;
+    padding:15px;
+    margin:20px 0;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.formula{
+    background:#222;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    margin:20px 0;
+    font-size:1.2em;
+    font-family:Cambria, serif;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu-btn" onclick="toggleMenu()" id="menuBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="sidebar" id="sidebar">
+    <a href="index.html">Pagina Principală</a>
+    <a href="experiment.html">Experiment 1</a>
+    <a href="experiment1.html">Experiment 2</a>
+    <a href="teorie.html">Teorie</a>
+    <a href="kahoot.html">Kahoot</a>
+    <a href="bibliografie.html">Bibliografie</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<h1>Sunet și Percepția Sunetului</h1>
+
+<div class="container">
+
+<section>
+<h2>1. Ce este sunetul?</h2>
+
+<h3>Teorie</h3>
+<p>
+Sunetul este o <b>undă mecanică longitudinală</b>. Asta înseamnă că apare atunci când un obiect vibrează și transmite vibrația mai departe prin particulele unui mediu (aer, apă, metal).
+</p>
+
+<p>
+Imaginează-ți un rând de oameni. Dacă primul îl împinge ușor pe al doilea, impulsul merge până la ultimul. Nimeni nu pleacă din loc, dar energia se transmite. Așa circulă sunetul.
+</p>
+
+<div class="note">
+Sunetul NU se propagă în vid. În spațiu cosmic este liniște totală.
+</div>
+
+<h3>Formula vitezei</h3>
+<div class="formula">
+v = d / t
+</div>
+<p>
+v = viteza sunetului (m/s) <br>
+d = distanța parcursă (m) <br>
+t = timpul (s)
+</p>
+
+<div class="note">
+În aer, la 20°C, viteza sunetului este aproximativ 340 m/s.
+</div>
+
+<h3>De ce auzim tunetul după fulger?</h3>
+<p>
+Lumina are viteza aproximativ 300.000 km/s, iar sunetul doar 0,34 km/s.  
+Vedem fulgerul aproape instant, dar tunetul ajunge mai târziu.
+</p>
+</section>
+
+<section>
+<h2>2. Frecvența și Înălțimea</h2>
+
+<h3>Teorie</h3>
+<p>
+Frecvența arată de câte ori vibrează un obiect într-o secundă. Se măsoară în Hertz (Hz).
+</p>
+
+<p>
+Sunete înalte → vibrații rapide (voce copil).  
+Sunete grave → vibrații lente (tobă mare).
+</p>
+
+<div class="formula">
+f = 1 / T
+</div>
+<p>
+T = perioada unei oscilații (s)
+</p>
+
+<h3>Lungimea de undă</h3>
+<div class="formula">
+λ = v / f
+</div>
+
+<div class="note">
+Cu cât frecvența este mai mare, cu atât lungimea de undă este mai mică.
+</div>
+
+<h3>Timbrul</h3>
+<p>
+Timbrul este „amprenta” sunetului. De aceea pianul și chitara sună diferit chiar dacă redau aceeași notă.
+</p>
+</section>
+
+<section>
+<h2>3. Limitele Auzului Uman</h2>
+
+<p>
+Infrasunete: f &lt; 20 Hz <br>
+Sunete audibile: 20 Hz – 20.000 Hz <br>
+Ultrasunete: f &gt; 20.000 Hz
+</p>
+
+<div class="note">
+Câinii și liliecii aud ultrasunete. Elefanții percep infrasunete.
+</div>
+
+<p>
+Odată cu înaintarea în vârstă, limita superioară scade. Mulți adulți nu mai aud peste 16.000 Hz.
+</p>
+</section>
+
+<section>
+<h2>4. Amplitudinea și Intensitatea</h2>
+
+<div class="formula">
+I ∝ A²
+</div>
+
+<p>
+0 dB – pragul auzului <br>
+60 dB – conversație normală <br>
+120 dB – pragul durerii
+</p>
+
+<div class="note">
+Expunerea peste 85 dB timp îndelungat poate produce pierderea definitivă a auzului.
+</div>
+</section>
+
+<section>
+<section>
+<h2>5. Percepția și Anatomia Urechii</h2>
+
+<h3>Urechea externă</h3>
+<p>Pavilionul colectează sunetele.</p>
+
+<h3>Urechea medie</h3>
+<p>
+Ciocan, nicovală și scăriță amplifică vibrațiile. Scărița este cel mai mic os din corp.
+</p>
+
+<h3>Urechea internă</h3>
+<p>
+În cohlee („melc”), vibrațiile devin impulsuri electrice trimise către creier.
+</p>
+
+<div class="note">
+Creierul este cel care „aude” cu adevărat, nu urechea.
+</div>
+</section>
+
+
+<section>
+<h2>6. Ecoul</h2>
+
+<h3>Teorie</h3>
+<p>
+Ecoul apare când sunetul se reflectă de un obstacol și revine la sursă.
+</p>
+
+<div class="formula">
+d = v × t / 2
+</div>
+
+<div class="note">
+Pentru a auzi ecoul separat, distanța trebuie să fie de aproximativ 17 metri sau mai mare.
+</div>
+
+<h3>Reverberația</h3>
+<p>
+Dacă obstacolul este aproape, sunetul nu se separă clar și apare reverberația (efect de baie).
+</p>
+</section>
+<section>
+        <h2>7. Aplicații și Exemple din Viața Reală</h2>
+        <p>Sunetul și percepția sa stau la baza multor tehnologii moderne:</p>
+        <ul>
+            <li><b>Medicină (Ecografia):</b> Utilizează ultrasunete pentru a vedea organele interne sau bebelușii în burtică fără radiații.</li>
+            <li><b>Navigație (Sonar):</b> Submarinele și navele măsoară adâncimea apei prin trimiterea unui semnal sonor și calcularea timpului de întoarcere (ecolocație).</li>
+            <li><b>Natură:</b> Liliecii și delfinii "văd" prin sunete (ecolocație) pentru a vâna sau a evita obstacolele în întuneric.</li>
+            <li><b>Industrie:</b> Curățarea cu ultrasunete a pieselor mecanice fine sau bijuteriilor.</li>
+        </ul>
+        
+    </section>
+
+<div class="note">
+Sunetul este instrument de măsură, comunicare și explorare.
+</div>
+</section>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("menuBtn").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

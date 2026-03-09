@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliografie | Sunet și Percepția Sunetului</title>
+    <style>
+        :root {
+            --accent-color: #00d2ff;
+            --bg-dark: #050505;
+            --card-bg: rgba(15, 17, 21, 0.95);
+            --text-main: #e0e0e0;
+            --highlight: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- FUNDAL VINYLURI 3D (Identic cu prima pagina) --- */
+        #vinyl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .vinyl {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: 
+                radial-gradient(circle at center, #333 0%, #333 2%, transparent 2.1%),
+                radial-gradient(circle at center, #1a1a1a 0%, #1a1a1a 12%, #444 12.5%, #111 13%, #111 15%, transparent 15.5%),
+                repeating-radial-gradient(circle at center, #000 0, #000 2px, #111 3px, #000 4px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            opacity: 0;
+            animation: moveTowardsMe 12s linear infinite;
+        }
+
+        @keyframes moveTowardsMe {
+            0% { transform: translateZ(-1000px) rotate(0deg) scale(0.1); top: 20%; left: var(--start-x); opacity: 0; }
+            15% { opacity: 0.3; }
+            85% { opacity: 0.3; }
+            100% { transform: translateZ(500px) rotate(720deg) scale(2.5); top: 80%; left: var(--start-x); opacity: 0; }
+        }
+
+        /* --- CONTINUT --- */
+        .main-wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0,210,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 50px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            border: 1px solid #222;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .biblio-item {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #333;
+        }
+
+        .label {
+            font-weight: bold;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .source-title {
+            font-size: 1.2rem;
+            color: #fff;
+            font-style: italic;
+        }
+
+        .source-details {
+            font-size: 1rem;
+            color: #999;
+        }
+
+        .btn-back {
+            display: block;
+            width: fit-content;
+            margin: 40px auto;
+            padding: 15px 40px;
+            background: transparent;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        footer {
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="vinyl-container"></div>
+
+    <div class="main-wrapper">
+        <header>
+            <h1>Bibliografie</h1>
+            <p style="color: #666;">Sursele utilizate în realizarea proiectului</p>
+        </header>
+
+        <section>
+            <h2>Resurse Academice și Manuale</h2>
+            
+            <div class="biblio-item">
+                <span class="label">Manual Școlar</span>
+                <p class="source-title">Fizică - Manual pentru clasa a IX-a / a X-a</p>
+                <p class="source-details">Editura Didactică și Pedagogică, Autori: Octavian Rusu, Constantin Traistaru.</p>
+            </div>
+
+            <div class="biblio-item">
+                <span class="label">Tratat de Fizică</span>
+                <p class="source-title">Cursul de Fizică Berkeley - Vol. III: Unde</p>
+                <p class="source-details">Autor: Frank S. Crawford, Jr. - Concepte fundamentale despre undele mecanice.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Resurse Online și Multimedia</h2>
+
+            <div class="biblio-item">
+                <span class="label">Enciclopedie Digitală</span>
+                <p class="source-title">Wikipedia - Sound / Speed of Sound / Human Ear</p>
+                <p class="source-details">Accesat în Ianuarie 2026 - Informații despre viteza sunetului în diverse medii.</p>
+            </div>
+
+            <div class="biblio-item">
+                <span class="label">Educație Științifică</span>
+                <p class="source-title">NASA Science - Anatomy of an Electromagnetic Wave (Sound Comparison)</p>
+                <p class="source-details">Platforma educațională NASA pentru diferențierea undelor mecanice de cele electromagnetice.</p>
+            </div>
+
+            <div class="biblio-item">
+                <span class="label">Anatomie și Sănătate</span>
+                <p class="source-title">Mayo Clinic - Hearing loss: How sound travels through the ear</p>
+                <p class="source-details">Detalii tehnice despre mecanismul de percepție al urechii interne.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Instrumente Digitale</h2>
+            <div class="biblio-item">
+                <span class="label">Software</span>
+                <p class="source-title">Kahoot! & MathJax Library</p>
+                <p class="source-details">Utilizate pentru evaluarea interactivă și randarea formulelor matematice complexe.</p>
+            </div>
+        </section>
+
+        <a href="index.html" class="btn-back">Înapoi la Proiect</a>
+
+        <footer>
+            © 2026. Toate drepturile rezervate. Conținutul acestui site este protejat prin drepturi de autor. &copy; 2026
+        </footer>
+    </div>
+
+    <script>
+        const container = document.getElementById('vinyl-container');
+        const totalVinyls = 10;
+
+        for (let i = 0; i < totalVinyls; i++) {
+            createVinyl();
+        }
+
+        function createVinyl() {
+            const vinyl = document.createElement('div');
+            vinyl.className = 'vinyl';
+            const startX = Math.random() * 80 + 10;
+            vinyl.style.setProperty('--start-x', startX + 'vw');
+            vinyl.style.animationDelay = (Math.random() * 15) + 's';
+            vinyl.style.animationDuration = (Math.random() * 5 + 10) + 's';
+            container.appendChild(vinyl);
+            
+            vinyl.addEventListener('animationiteration', () => {
+                vinyl.style.setProperty('--start-x', (Math.random() * 80 + 10) + 'vw');
+            });
+        }
+    </script>
+</body>
+</html>

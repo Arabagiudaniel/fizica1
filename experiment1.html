@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Efectul Doppler</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Stil specific acestei pagini */
+
+.content-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.left, .right{
+    flex:1;
+    min-width:350px;
+}
+
+/* Video local */
+video{
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,255,255,0.4);
+    display:block;
+    margin:20px auto;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:15px;
+    background:#00cccc;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#00ffff;
+}
+
+#dopplerCanvas{
+    margin:20px auto;
+    display:block;
+    background:#222;
+    border:1px solid #00ffff;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENIU -->
+<div class="menu-btn" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+
+<div class="sidebar" id="sidebar">
+<a href="index.html">Pagina Principală</a>
+<a href="experiment.html">Experiment 1</a>
+<a href="experiment1.html">Experiment 2</a>
+<a href="teorie.html">Teorie</a>
+<a href="kahoot.html">Kahoot</a>
+<a href="bibliografie.html">Bibliografie</a>
+</div>
+
+<h1>Efectul Doppler</h1>
+
+<div class="card">
+<p>Mișcarea sursei de sunet schimbă frecvența percepută de ascultător. Ajustează viteza sursei folosind sliderul.</p>
+
+<label>Viteza sursei (m/s): <span id="speedValue">0</span></label>
+<br>
+<input type="range" id="speedSlider" min="-50" max="50" value="0">
+
+<br>
+
+<div class="content-wrapper">
+
+<!-- Canvas experiment Doppler -->
+<div class="left">
+<canvas id="dopplerCanvas" width="600" height="300"></canvas>
+</div>
+
+<!-- Video și controale -->
+<div class="right">
+<h3>Explicație video</h3>
+
+<video id="myVideo" width="400">
+  <source src="1.mp4" type="video/mp4">
+  Browserul tău nu suportă video.
+</video>
+
+<button onclick="playPause()">▶ Play / ⏸ Pause</button>
+<button onclick="toggleMute()">🔊 Mute / 🔇 Unmute</button>
+
+<br><br>
+
+<a href="https://www.youtube.com/watch?v=DiVMZRQxSeE" target="_blank">
+Vezi videoclipul pe YouTube
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- SCRIPT EXPERIMENT -->
+<script>
+// Slider Doppler
+const canvas=document.getElementById("dopplerCanvas");
+const ctx=canvas.getContext("2d");
+const slider=document.getElementById("speedSlider");
+const speedValue=document.getElementById("speedValue");
+
+let animationId;
+let sourceX=50;
+let sourceY=canvas.height/2;
+let waves=[];
+
+slider.addEventListener("input",()=>{
+    speedValue.textContent=slider.value;
+});
+
+function animate(){
+    animationId=requestAnimationFrame(animate);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    const v_source=parseFloat(slider.value);
+    sourceX += v_source*0.2;
+
+    if(sourceX>canvas.width) sourceX=0;
+    if(sourceX<0) sourceX=canvas.width;
+
+    waves.push({x:sourceX,y:sourceY,r:0});
+
+    for(let i=0;i<waves.length;i++){
+        waves[i].r += 2;
+        ctx.beginPath();
+        ctx.arc(waves[i].x,waves[i].y,waves[i].r,0,Math.PI*2);
+        ctx.strokeStyle="rgba(0,255,255,"+(1-waves[i].r/200)+")";
+        ctx.stroke();
+    }
+
+    waves = waves.filter(w => w.r<200);
+
+    ctx.fillStyle="red";
+    ctx.beginPath();
+    ctx.arc(sourceX,sourceY,10,0,Math.PI*2);
+    ctx.fill();
+}
+
+// VIDEO CONTROLES
+const video = document.getElementById("myVideo");
+
+function playPause(){
+    if(video.paused){
+        video.play();
+        animate(); // Pornim și animația când dăm play
+    } else {
+        video.pause();
+        cancelAnimationFrame(animationId); // Pauză și animația
+    }
+}
+
+function toggleMute(){
+    video.muted = !video.muted;
+}
+</script>
+
+<script src="menu.js"></script>
+</body>
+</html>
